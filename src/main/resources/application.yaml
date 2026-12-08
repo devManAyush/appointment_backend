@@ -3,13 +3,13 @@ spring:
     name: appointment_backend
   datasource:
     url: jdbc:mysql://localhost:3307/appointment_db
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    username: appointment_user
+    password: Appoint@2026Db
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:

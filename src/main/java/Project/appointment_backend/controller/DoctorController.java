@@ -1,9 +1,6 @@
 package Project.appointment_backend.controller;
 
-import Project.appointment_backend.dto.CreateDoctorDto;
-import Project.appointment_backend.dto.CreatePatientDto;
-import Project.appointment_backend.dto.DoctorDto;
-import Project.appointment_backend.dto.PatientDto;
+import Project.appointment_backend.dto.*;
 import Project.appointment_backend.service.DoctorService;
 import Project.appointment_backend.service.PatientService;
 import jakarta.validation.Valid;
@@ -23,6 +20,10 @@ public class DoctorController {
     @PostMapping
     public ResponseEntity<DoctorDto> addDoctor(@Valid @RequestBody CreateDoctorDto createDoctorDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(doctorService.addDoctor(createDoctorDto));
+    }
+    @GetMapping("/directory")
+    public ResponseEntity<List<DoctorDirectoryDto>> getDoctorDirectory() {
+        return ResponseEntity.status(HttpStatus.OK).body(doctorService.getDoctorDirectory());
     }
     @GetMapping
     public ResponseEntity<List<DoctorDto>> getAllDoctors() {

@@ -2,6 +2,7 @@ package Project.appointment_backend.service;
 
 import Project.appointment_backend.dto.CreateDoctorDto;
 import Project.appointment_backend.dto.CreateSlotDto;
+import Project.appointment_backend.dto.DoctorDirectoryDto;
 import Project.appointment_backend.dto.DoctorDto;
 import Project.appointment_backend.entities.*;
 import Project.appointment_backend.exception.CustomApiException;
@@ -81,6 +82,18 @@ public class DoctorService {
             doctorDtos.add(toDoctorDto(doctor));
         }
         return doctorDtos;
+    }
+
+    public List<DoctorDirectoryDto> getDoctorDirectory() {
+        List<DoctorDirectoryDto> result = new ArrayList<>();
+        for (Doctor doctor : doctorRepository.findAll()) {
+            DoctorDto dto = toDoctorDto(doctor);
+            result.add(new DoctorDirectoryDto(
+                    dto.getId(), dto.getName(), dto.getMail(), dto.getPhone(),
+                    dto.getSpecialty(), dto.getVisitingFees(), dto.getSlots()
+            ));
+        }
+        return result;
     }
 
 

@@ -20,5 +20,4 @@ public class DoctorDto {
     private int visitingFees;
     private int salary;
     private List<CreateSlotDto> slots;
-
 }

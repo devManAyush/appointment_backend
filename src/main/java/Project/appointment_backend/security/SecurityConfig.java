@@ -2,6 +2,7 @@ package Project.appointment_backend.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -28,11 +29,14 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/doctor/directory")
+                        .hasAnyRole("ADMIN", "PATIENT")
                         .requestMatchers("/api/v1/patient", "/api/v1/patient/**")
                         .hasRole("ADMIN")
                         .requestMatchers("/api/v1/appointment", "/api/v1/appointment/**")
                         .hasRole("PATIENT")
-                        .requestMatchers("/api/v1/doctor/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/doctor", "/api/v1/doctor/**")
+                        .hasRole("ADMIN")
                         .anyRequest().authenticated()
                 );
 
